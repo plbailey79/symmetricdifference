@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Symmetric Difference</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="./SymmetricDifferenceLogo.ico">
+
+  <style>
+    :root {
+      --bg: #050510;
+      --bg-alt: #0c0c1a;
+      --fg: #f5f5ff;
+      --accent: #5fd0ff;
+      --accent-soft: #b0e4ff33;
+      --muted: #b8b8d8;
+      --border: #2a2a4a;
+      --link: #7fd0ff;
+      --link-hover: #ffe27f;
+      --shadow-soft: 0 18px 40px rgba(0,0,0,0.55);
+      --radius-lg: 18px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #181830 0, #050510 55%, #020208 100%);
+      color: var(--fg);
+      line-height: 1.6;
+      padding: 1.5rem;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+      transition: color 0.15s ease, text-shadow 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-shadow: 0 0 6px rgba(255, 226, 127, 0.6);
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .title-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: linear-gradient(90deg, #101028, #181832);
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .title-mark span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(95, 208, 255, 0.9);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4vw, 2.8rem);
+      margin-top: 1rem;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #e5e5ff;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0.3rem auto 0;
+    }
+
+    .tagline {
+      margin-top: 0.8rem;
+      font-size: 0.95rem;
+      color: #d0d0ff;
+      font-style: italic;
+    }
+
+    .banner {
+      margin: 2rem auto 2.5rem;
+      max-width: 500px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      background: radial-gradient(circle at top, #26264a, #050510);
+    }
+
+    .banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.6fr);
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 800px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: linear-gradient(145deg, #0b0b18, #111126);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+    }
+
+    .card + .card {
+      margin-top: 1rem;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #dcdcff;
+      margin-bottom: 0.6rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.15rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+      background: radial-gradient(circle at top left, #26264a33, transparent);
+    }
+
+    .pill span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .lead {
+      font-size: 0.95rem;
+      margin-bottom: 0.7rem;
+      color: #e0e0ff;
+    }
+
+    .list {
+      list-style: none;
+      margin-top: 0.4rem;
+    }
+
+    .list li {
+      margin: 0.25rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .list li strong {
+      color: #f0f0ff;
+      font-weight: 600;
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    @media (max-width: 600px) {
+      .link-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .link-tile {
+      display: block;
+      padding: 0.7rem 0.8rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top left, var(--accent-soft), #090918);
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .link-tile span.label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .link-tile span.name {
+      display: block;
+      color: #f5f5ff;
+      font-weight: 600;
+    }
+
+    .link-tile span.note {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    .footer {
+      margin-top: 2.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .footer a {
+      font-size: 0.8rem;
+    }
+
+    .inline-links {
+      margin-top: 0.4rem;
+    }
+
+    .inline-links a {
+      margin: 0 0.4rem;
+    }
+
+    .quote {
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-left: 2px solid var(--border);
+      padding-left: 0.7rem;
+      margin-top: 0.5rem;
+    }
+	
+.sound-card {
+    background: #de81ff;
+    border: 1px solid #cdd3ff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+    margin: 0 0.4rem;
+}
+
+.sound-card:hover {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+}
+
+.sound-icon {
+    font-size: 1.2rem;
+}
+
+.sound-link {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #2a3faa;
+    text-decoration: none;
+}
+
+	}
+
+  </style>
+  
+  
+<style>
+  .soundcloud-container {
+    text-align: center;
+    font-family: "Inter", "Helvetica Neue", sans-serif;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .soundcloud-button button {
+    font-family: inherit;
+    font-size: 1.15rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 10px;
+    border: none;
+background: linear-gradient(
+  135deg,
+  #ff7a7a,   /* soft red */
+  #ffb37a,   /* warm orange */
+  #ffe97a,   /* muted yellow */
+  #a8e57a,   /* gentle green */
+  #7ac8ff,   /* light blue */
+  #b08aff    /* soft violet */
+);
+
+
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .soundcloud-button button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.22);
+  }
+  
+  
+</style>
+
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <div class="title-mark">
+        <span class="dot"></span>
+        <span>Symmetric Difference Project</span>
+      </div>
+      <h1>Symmetric Difference</h1>
+      <p class="subtitle">
+		A rogue band of sagetic postaspirators, nevertheless exploring the overlap of music, mathematics, philosophy, and software.
+      </p>
+      <p class="tagline">
+	    Existing through bit diffusion.
+      </p>
+
+<div style="text-align:center; margin-top:0.8rem; font-size:0.9rem;">
+
+    </header>
+	
+<div class="soundcloud-container">
+  <p class="subtitle">
+    If you exist, please drop us a message:
+  </p>
+
+  <a class="soundcloud-button" href="https://soundcloud.com/symmetricdifference" target="_blank" rel="noopener">
+    <button type="button">Symmetric Difference on Soundcloud</button>
+  </a>
+</div>
+
+    <div class="banner">
+      <img src="./image/Flash1.jpg" alt="Flash 1">
+      <img src="./image/Flash2.jpg" alt="Flash 2">
+    </div>
+
+    <footer class="footer">
+      <div>Symmetric Difference · 2026</div>
+      <div class="inline-links">
+        <span>Built as a static site.</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
